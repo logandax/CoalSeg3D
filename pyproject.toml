@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==78.1.0", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coalseg3d"
+version = "1.0.0"
+description = "Progressive transfer learning for coal CT fracture segmentation"
+requires-python = "==3.11.*"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+test = ["pytest==9.2.0"]
+codecs = ["imagecodecs==2026.3.6"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+include = ["coalseg3d*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+coalseg3d=["model.json"]

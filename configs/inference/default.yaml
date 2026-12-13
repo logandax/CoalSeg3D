@@ -1,0 +1,4 @@
+batch_size: 2
+overlap: 0.5
+patch_size: 96
+threshold: 0.6

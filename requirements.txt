@@ -1,0 +1,7 @@
+torch==2.11.0
+monai==1.6.2
+numpy==2.4.6
+scipy==1.17.1
+tifffile==2026.3.3
+h5py==3.16.0
+PyYAML==6.0.4

@@ -1,0 +1,5 @@
+# Evaluation
+
+Call coalseg3d.metrics.measure(prediction, reference, spacing, group) on registered binary volumes. Pass XYZ millimeters or use --spacing X Y Z. For multiple records call summary(records). Dice is twice intersection over summed counts. Empty pairs score one for sample Dice and IoU. Undefined ratios return None. Group Dice averages within specimen first and then across specimens. Micro Dice, precision, recall and IoU pool counts. Error in fracture fraction is the absolute count difference divided by volume size. Multiply the mean by 100 for percentage points.
+
+Surface Dice counts both directed sets of face-eroded surface voxels within 0.10 mm of the opposite surface. Thin recall pools hits among reference voxels whose interior Euclidean distance is at most 0.10 mm. Missing spacing disables physical metrics. Pair F1 uses unordered distinct foreground voxel pairs sharing a face-connected component in each mask. Agreement requires both endpoints in both masks with common component membership in each. Undefined component scores are skipped in means. Pretrained subset metrics describe seen training groups only.

@@ -1,0 +1,7 @@
+# Data Format
+
+Place TIFF pairs under DATA/{2d,25d,3d}/{images,labels}. Supply UTF-8 CSV files named manifests/{train,validation,test}_{2d,25d,3d}.csv. Split by specimen before making crops. Training reads relative_image_path, relative_label_path, anonymous_group_id and foreground (positive pixel or voxel count). Use paths relative to DATA. Keep ordering stable for reproducibility.
+
+For verification also include sample_id, modality, split, pair_id (shared for corresponding planar and stack records), shape (JSON array), spacing_xyz_mm (JSON XYZ millimeters), plane, center_index, image_dtype, label_dtype, image_sha256, label_sha256 and center_sha256. File hashes use raw file bytes. Center hashes use contiguous uint16 pixel bytes of plane four for stacks and the whole array otherwise. Use 200 square grayscale images, nine consecutive 200-square slices or 200 cubed ZYX volumes. The uint8 binary target matches the input except that stacks have only a center target. Stack plane indices run from zero to eight. Use XY, XZ or YZ as recorded. Validate physical alignment independently. Digital checks alone cannot establish anatomical registration.
+
+Extract metadata and both parts of each split archive in the same folder. Use `python scripts/verify_dataset.py DATA --modality 3d` for a single modality or `python scripts/prepare_dataset.py DATA index.json` to verify and index all modalities. Partial archives cannot support the full chain.

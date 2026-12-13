@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software when using CoalSeg3D."
+title: CoalSeg3D
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - given-names: Yifan
+    family-names: Tang

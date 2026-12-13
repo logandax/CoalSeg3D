@@ -1,0 +1,1 @@
+Place the v1.0.0 release attachment CoalSeg3D.pth here. SHA-256 `5ea172f88168b642f03aad87a8e66951b73e53bc6bcb25590d8c86e44b2d2401`. This filename is reserved for the exact release bytes. Use another name for custom training outputs.

@@ -1,0 +1,5 @@
+seed: 910
+select: select_P
+stage: 3d
+updates: 5000
+weight: 0
